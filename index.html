@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Operators Practice</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6fb;
+text-align:center;
+padding:30px;
+}
+
+h1{
+color:#333;
+}
+
+.container{
+background:white;
+padding:25px;
+margin:20px auto;
+width:350px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 20px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2e7d32;
+}
+
+.result{
+margin-top:10px;
+font-weight:bold;
+color:#333;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>JavaScript Practice Project</h1>
+
+<!-- Cart Calculator -->
+<div class="container">
+<h3>Cart Total Calculator</h3>
+
+<input type="number" id="item1" placeholder="Item 1 price">
+<input type="number" id="item2" placeholder="Item 2 price">
+<input type="number" id="item3" placeholder="Item 3 price">
+
+<button onclick="cartTotal()">Calculate Total</button>
+
+<div class="result" id="cartResult"></div>
+</div>
+
+
+<!-- Discount Calculator -->
+<div class="container">
+<h3>10% Coupon Discount</h3>
+
+<input type="number" id="price" placeholder="Enter price">
+
+<button onclick="discount()">Apply Coupon</button>
+
+<div class="result" id="discountResult"></div>
+</div>
+
+
+<!-- BMI Calculator -->
+<div class="container">
+<h3>BMI Calculator</h3>
+
+<input type="number" id="weight" placeholder="Weight (kg)">
+<input type="number" id="height" placeholder="Height (m)">
+
+<button onclick="bmi()">Calculate BMI</button>
+
+<div class="result" id="bmiResult"></div>
+</div>
+
+
+<!-- Age Check -->
+<div class="container">
+<h3>Age Restriction Check</h3>
+
+<input type="number" id="age" placeholder="Enter your age">
+
+<button onclick="checkAge()">Check</button>
+
+<div class="result" id="ageResult"></div>
+</div>
+
+
+<!-- Grade Calculator -->
+<div class="container">
+<h3>Student Grade</h3>
+
+<input type="number" id="marks" placeholder="Enter marks">
+
+<button onclick="grade()">Check Grade</button>
+
+<div class="result" id="gradeResult"></div>
+</div>
+
+
+<script>
+
+function cartTotal(){
+
+let a = Number(document.getElementById("item1").value);
+let b = Number(document.getElementById("item2").value);
+let c = Number(document.getElementById("item3").value);
+
+let total = a + b + c;
+
+document.getElementById("cartResult").innerText = "Total Price: " + total;
+
+}
+
+
+function discount(){
+
+let price = Number(document.getElementById("price").value);
+
+let discount = price * 0.10;
+
+let finalPrice = price - discount;
+
+document.getElementById("discountResult").innerText = "Final Price: " + finalPrice;
+
+}
+
+
+function bmi(){
+
+let weight = Number(document.getElementById("weight").value);
+
+let height = Number(document.getElementById("height").value);
+
+let bmi = weight / (height * height);
+
+document.getElementById("bmiResult").innerText = "BMI: " + bmi.toFixed(2);
+
+}
+
+
+function checkAge(){
+
+let age = Number(document.getElementById("age").value);
+
+if(age >= 18){
+
+document.getElementById("ageResult").innerText = "Access Allowed";
+
+}
+else{
+
+document.getElementById("ageResult").innerText = "Access Denied";
+
+}
+
+}
+
+
+function grade(){
+
+let marks = Number(document.getElementById("marks").value);
+
+let result = "";
+
+if(marks >= 80){
+
+result = "Grade A";
+
+}
+else if(marks >= 60){
+
+result = "Grade B";
+
+}
+else if(marks >= 40){
+
+result = "Grade C";
+
+}
+else{
+
+result = "Fail";
+
+}
+
+document.getElementById("gradeResult").innerText = result;
+
+}
+
+</script>
+
+</body>
+</html>
